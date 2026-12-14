@@ -23,12 +23,14 @@ if src_path not in sys.path:
     sys.path.insert(0, src_path)
 
 from src.core.storage import (
+    WikiConflictError,
     capture_note as storage_capture_note,
     list_wiki_pages as storage_list_wiki_pages,
     read_wiki_page as storage_read_wiki_page,
     update_wiki_page as storage_update_wiki_page,
     ensure_dirs as storage_ensure_dirs,
 )
+from src.core.wiki_gardener import audit_wiki
 
 logger = logging.getLogger(__name__)
 
@@ -148,6 +150,12 @@ def wiki_index():
     )
 
 
+@app.post("/wiki/audit")
+def wiki_audit():
+    """Relatório determinístico de saúde da wiki (TASK-008, Wiki Gardener)."""
+    return audit_wiki(config.get_brain_dir())
+
+
 @app.get("/wiki/{path:path}", response_model=WikiPage)
 def read_wiki_route(path: str):
     """Ler conteúdo de uma página wiki específica."""
@@ -164,10 +172,16 @@ def write_wiki_route(
     path: str,
     body: WikiPageRequest,
 ):
-    """Criar ou atualizar uma página wiki, registrar no log e indexar."""
-    result = storage_update_wiki_page(
-        path=path, content=body.content, summary=body.summary
-    )
+    """Criar ou atualizar uma página wiki (409 em conflito de concorrência otimista)."""
+    try:
+        result = storage_update_wiki_page(
+            path=path,
+            content=body.content,
+            summary=body.summary,
+            expected_sha256=body.expected_sha256,
+        )
+    except WikiConflictError as e:
+        raise HTTPException(status_code=409, detail=str(e))
     if "error" in result:
         msg = result["error"]
         code = 400 if str(msg).startswith("Invalid path") else 404

@@ -64,10 +64,17 @@ Implementado (Fase 1 + parte da Fase 2):
 - `search_brain` legado removido (uma única implementação de busca);
 - testes isolados em `tmp_path` (sem `rmtree` no `brain/` real), incluindo
   os edge cases E1–E14 da spec (`docs/spec.md`).
+- servidor MCP (TASK-006) em `src/mcp_server/server.py` — tools finas sobre
+  `core/` (`capture_note`, `compile_raw_item`*, `list_wiki_pages`,
+  `read_wiki_page`, `update_wiki_page`, `search_brain`, `audit_wiki`);
+- Wiki Gardener (TASK-008) em `src/core/wiki_gardener.py` — auditoria de
+  links quebrados, páginas órfãs/oversized e raws não compilados via
+  `POST /wiki/audit`, mais concorrência otimista (SHA-256): edição com
+  hash divergente retorna `409` e nunca sobrescreve silenciosamente.
 
 Ainda não implementado (por design ou por gatilho): compilação por LLM
-(TASK-005), servidor MCP (TASK-006) e o **default** do Postgres/pgvector
-(TASK-007). O código de `PgVectorSearchIndex` existe atrás da interface
+(TASK-005) e o **default** do Postgres/pgvector (TASK-007) — a tool MCP
+`compile_raw_item` existe no contrato mas retorna erro explicativo. O código de `PgVectorSearchIndex` existe atrás da interface
 `SearchIndex` (schema §3.3: `vector(384)`, FTS PT-BR, RRF com guarda
 anti-contaminação; driver psycopg só neste módulo), mas não é promovido a
 default porque o corpus real (`brain/raw/`) tem menos de 10 notas — ver
@@ -93,3 +100,16 @@ python3 -m pytest tests/ -q
 
 Os testes usam diretórios temporários (`tmp_path`); não apagam os dados reais
 de `brain/`.
+
+## Servidor MCP
+
+```bash
+# stdio (Claude Desktop / Cursor)
+python3 -m src.mcp_server.server
+# ou como script
+python3 src/mcp_server/server.py
+```
+
+Tools: `capture_note`, `compile_raw_item` (TASK-005 pendente), `list_wiki_pages`,
+`read_wiki_page`, `update_wiki_page` (suporta `expected_sha256`), `search_brain`,
+`audit_wiki`.

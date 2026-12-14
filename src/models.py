@@ -71,6 +71,10 @@ class WikiPageRequest(BaseModel):
     """Requisição para criar/atualizar uma página wiki."""
     content: str = Field(..., min_length=1, description="Conteúdo Markdown da página")
     summary: str = Field(default="", description="Resumo da alteração")
+    expected_sha256: str | None = Field(
+        default=None,
+        description="SHA-256 esperado (concorrência otimista TASK-008): se diverge do conteúdo atual, a edição retorna 409",
+    )
 
     @field_validator("content")
     @classmethod

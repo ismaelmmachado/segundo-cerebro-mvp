@@ -34,6 +34,15 @@ except ImportError:  # import direto quando src/ está no sys.path
     import config
 
 
+class WikiConflictError(Exception):
+    """Conflito de edição concorrente (TASK-008).
+
+    Lançado quando o SHA-256 esperado difere do conteúdo atual da página —
+    outro agente editou o arquivo entre a leitura e a escrita. A escrita é
+    abortada (HTTP 409 na API); nunca sobrescreve silenciosamente.
+    """
+
+
 # ---------------------------------------------------------------------------
 # Helpers internos
 # ---------------------------------------------------------------------------
@@ -211,14 +220,47 @@ def read_wiki_page(path: str) -> dict:
     return {"path": path, "content": content}
 
 
-def update_wiki_page(path: str, content: str, summary: str = "") -> dict:
-    """Criar ou atualizar página wiki, registrar no log e regenerar index.md."""
+def page_sha256(path: str) -> str | None:
+    """SHA-256 do conteúdo atual da página (ou ``None`` se não existe)."""
+    import hashlib
+
+    ensure_dirs()
+    try:
+        file_path = _safe_wiki_path(path)
+    except ValueError:
+        return None
+    if not file_path.exists():
+        return None
+    return hashlib.sha256(file_path.read_bytes()).hexdigest()
+
+
+def update_wiki_page(
+    path: str, content: str, summary: str = "", expected_sha256: str | None = None
+) -> dict:
+    """Criar/atualizar página wiki, registrar no log e regenerar index.md.
+
+    Concorrência otimista (TASK-008): quando ``expected_sha256`` é
+    informado e o arquivo atual já existe com um hash diferente, lança
+    :class:`WikiConflictError` — a escrita é abortada, nunca sobrescreve
+    silenciosamente. ``expected_sha256`` ``None`` (padrão) preserva a
+    semântica anterior (cria/atualiza sem checagem).
+    """
     ensure_dirs()
     try:
         file_path = _safe_wiki_path(path)
     except ValueError:
         return {"error": f"Invalid path: {path}"}
     file_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if expected_sha256 is not None and file_path.exists():
+        import hashlib
+
+        current = hashlib.sha256(file_path.read_bytes()).hexdigest()
+        if current != expected_sha256:
+            raise WikiConflictError(
+                f"Conflito de edição em {path}: conteúdo mudou "
+                f"({current[:12]} vs esperado {expected_sha256[:12]})"
+            )
 
     _atomic_write(file_path, content)
 
