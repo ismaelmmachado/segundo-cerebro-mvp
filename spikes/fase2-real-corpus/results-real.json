@@ -1,0 +1,439 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "load_s": 7.3,
+  "docs": 12,
+  "metrics": {
+    "bm25": {
+      "MRR@10": 0.917,
+      "Hit@3": 0.917
+    },
+    "vector": {
+      "MRR@10": 0.944,
+      "Hit@3": 1.0
+    },
+    "hybrid": {
+      "MRR@10": 0.944,
+      "Hit@3": 1.0
+    }
+  },
+  "acceptance_criterion_met": true,
+  "detail": [
+    {
+      "mode": "bm25",
+      "MRR@10": 0.917,
+      "Hit@3": 0.917,
+      "rankings": {
+        "guardar eventos datados versus fatos gerais atemporais": [],
+        "base viva em Markdown interligada por wikilinks mantida por modelos": [
+          "wiki/llm-wiki-wikilinks",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/separacao-raw-wiki",
+          "wiki/roteador-llm-agnostico",
+          "wiki/roteamento-multimodelo",
+          "wiki/custo-zero-portabilidade",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/desacoplamento-core"
+        ],
+        "acesso desacoplado por API REST e servidor MCP para agentes": [
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/wiki-gardener",
+          "wiki/escopo-mvp-fase1",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/desacoplamento-core",
+          "wiki/memoria-episodica-semantica",
+          "wiki/custo-zero-portabilidade",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/roteamento-multimodelo"
+        ],
+        "trocar de provedor de IA sem mudar código via variáveis de ambiente": [
+          "wiki/roteador-llm-agnostico",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/roteamento-multimodelo",
+          "wiki/wiki-gardener",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/desacoplamento-core",
+          "wiki/separacao-raw-wiki",
+          "wiki/memoria-episodica-semantica"
+        ],
+        "lógica compartilhada numa camada de serviço única para as duas interfaces": [
+          "wiki/desacoplamento-core",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/roteador-llm-agnostico",
+          "wiki/wiki-gardener",
+          "wiki/memoria-episodica-semantica",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteamento-multimodelo",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki"
+        ],
+        "separar entradas imutáveis brutas de páginas sintetizadas compiladas": [
+          "wiki/separacao-raw-wiki",
+          "wiki/wiki-gardener",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/roteamento-multimodelo",
+          "wiki/roteador-llm-agnostico",
+          "wiki/desacoplamento-core",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/memoria-episodica-semantica"
+        ],
+        "stack gratuita open-source portável compatível com Obsidian e Git": [
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteador-llm-agnostico",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/escopo-mvp-fase1",
+          "wiki/wiki-gardener",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/memoria-episodica-semantica",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/separacao-raw-wiki",
+          "wiki/interfaces-fastapi-mcp"
+        ],
+        "nunca deixar arquivo pela metade: temporário e renomear atomicamente": [
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/wiki-gardener",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/memoria-episodica-semantica",
+          "wiki/separacao-raw-wiki",
+          "wiki/custo-zero-portabilidade",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/roteamento-multimodelo",
+          "wiki/busca-hibrida-pgvector"
+        ],
+        "validar ciclo capturar compilar consultar sem infraestrutura pesada": [
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteador-llm-agnostico",
+          "wiki/roteamento-multimodelo"
+        ],
+        "busca híbrida BM25 com similaridade vetorial no Postgres": [
+          "wiki/busca-hibrida-pgvector",
+          "wiki/custo-zero-portabilidade",
+          "wiki/desacoplamento-core",
+          "wiki/wiki-gardener",
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteamento-multimodelo",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/roteador-llm-agnostico"
+        ],
+        "modelos leves para triagem e fila para ingestão em lote sem travar": [
+          "wiki/roteamento-multimodelo",
+          "wiki/roteador-llm-agnostico",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/wiki-gardener",
+          "wiki/custo-zero-portabilidade",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/memoria-episodica-semantica",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/desacoplamento-core"
+        ],
+        "detectar links quebrados páginas órfãs e consolidar notas antigas": [
+          "wiki/wiki-gardener",
+          "wiki/separacao-raw-wiki",
+          "wiki/memoria-episodica-semantica",
+          "wiki/roteamento-multimodelo",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/custo-zero-portabilidade",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/busca-hibrida-pgvector"
+        ]
+      }
+    },
+    {
+      "mode": "vector",
+      "MRR@10": 0.944,
+      "Hit@3": 1.0,
+      "rankings": {
+        "guardar eventos datados versus fatos gerais atemporais": [
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/wiki-gardener",
+          "wiki/memoria-episodica-semantica",
+          "wiki/roteamento-multimodelo",
+          "wiki/custo-zero-portabilidade",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteador-llm-agnostico"
+        ],
+        "base viva em Markdown interligada por wikilinks mantida por modelos": [
+          "wiki/llm-wiki-wikilinks",
+          "wiki/escopo-mvp-fase1",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/roteamento-multimodelo",
+          "wiki/separacao-raw-wiki",
+          "wiki/wiki-gardener",
+          "wiki/desacoplamento-core",
+          "wiki/roteador-llm-agnostico",
+          "wiki/interfaces-fastapi-mcp"
+        ],
+        "acesso desacoplado por API REST e servidor MCP para agentes": [
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/desacoplamento-core",
+          "wiki/wiki-gardener",
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteador-llm-agnostico",
+          "wiki/custo-zero-portabilidade",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/roteamento-multimodelo"
+        ],
+        "trocar de provedor de IA sem mudar código via variáveis de ambiente": [
+          "wiki/roteador-llm-agnostico",
+          "wiki/wiki-gardener",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteamento-multimodelo",
+          "wiki/desacoplamento-core",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/llm-wiki-wikilinks"
+        ],
+        "lógica compartilhada numa camada de serviço única para as duas interfaces": [
+          "wiki/desacoplamento-core",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/roteador-llm-agnostico",
+          "wiki/memoria-episodica-semantica",
+          "wiki/separacao-raw-wiki",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/wiki-gardener",
+          "wiki/custo-zero-portabilidade",
+          "wiki/busca-hibrida-pgvector"
+        ],
+        "separar entradas imutáveis brutas de páginas sintetizadas compiladas": [
+          "wiki/separacao-raw-wiki",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/wiki-gardener",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/roteamento-multimodelo",
+          "wiki/desacoplamento-core",
+          "wiki/escopo-mvp-fase1",
+          "wiki/memoria-episodica-semantica",
+          "wiki/custo-zero-portabilidade"
+        ],
+        "stack gratuita open-source portável compatível com Obsidian e Git": [
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteador-llm-agnostico",
+          "wiki/separacao-raw-wiki",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/escopo-mvp-fase1",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/roteamento-multimodelo",
+          "wiki/wiki-gardener",
+          "wiki/desacoplamento-core"
+        ],
+        "nunca deixar arquivo pela metade: temporário e renomear atomicamente": [
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/wiki-gardener",
+          "wiki/memoria-episodica-semantica",
+          "wiki/separacao-raw-wiki",
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteamento-multimodelo",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/custo-zero-portabilidade",
+          "wiki/llm-wiki-wikilinks"
+        ],
+        "validar ciclo capturar compilar consultar sem infraestrutura pesada": [
+          "wiki/escopo-mvp-fase1",
+          "wiki/wiki-gardener",
+          "wiki/custo-zero-portabilidade",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/roteador-llm-agnostico",
+          "wiki/separacao-raw-wiki",
+          "wiki/roteamento-multimodelo",
+          "wiki/interfaces-fastapi-mcp"
+        ],
+        "busca híbrida BM25 com similaridade vetorial no Postgres": [
+          "wiki/busca-hibrida-pgvector",
+          "wiki/custo-zero-portabilidade",
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteador-llm-agnostico",
+          "wiki/memoria-episodica-semantica",
+          "wiki/wiki-gardener",
+          "wiki/roteamento-multimodelo",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki"
+        ],
+        "modelos leves para triagem e fila para ingestão em lote sem travar": [
+          "wiki/roteamento-multimodelo",
+          "wiki/roteador-llm-agnostico",
+          "wiki/custo-zero-portabilidade",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/escopo-mvp-fase1",
+          "wiki/wiki-gardener",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/busca-hibrida-pgvector"
+        ],
+        "detectar links quebrados páginas órfãs e consolidar notas antigas": [
+          "wiki/wiki-gardener",
+          "wiki/separacao-raw-wiki",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/memoria-episodica-semantica",
+          "wiki/custo-zero-portabilidade",
+          "wiki/escopo-mvp-fase1",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/roteamento-multimodelo",
+          "wiki/roteador-llm-agnostico"
+        ]
+      }
+    },
+    {
+      "mode": "hybrid",
+      "MRR@10": 0.944,
+      "Hit@3": 1.0,
+      "rankings": {
+        "guardar eventos datados versus fatos gerais atemporais": [
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/wiki-gardener",
+          "wiki/memoria-episodica-semantica",
+          "wiki/roteamento-multimodelo",
+          "wiki/custo-zero-portabilidade",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteador-llm-agnostico"
+        ],
+        "base viva em Markdown interligada por wikilinks mantida por modelos": [
+          "wiki/llm-wiki-wikilinks",
+          "wiki/escopo-mvp-fase1",
+          "wiki/separacao-raw-wiki",
+          "wiki/roteamento-multimodelo",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/roteador-llm-agnostico",
+          "wiki/desacoplamento-core",
+          "wiki/wiki-gardener",
+          "wiki/custo-zero-portabilidade"
+        ],
+        "acesso desacoplado por API REST e servidor MCP para agentes": [
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/wiki-gardener",
+          "wiki/escopo-mvp-fase1",
+          "wiki/desacoplamento-core",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteamento-multimodelo",
+          "wiki/roteador-llm-agnostico",
+          "wiki/memoria-episodica-semantica"
+        ],
+        "trocar de provedor de IA sem mudar código via variáveis de ambiente": [
+          "wiki/roteador-llm-agnostico",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/wiki-gardener",
+          "wiki/roteamento-multimodelo",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/desacoplamento-core",
+          "wiki/custo-zero-portabilidade",
+          "wiki/separacao-raw-wiki"
+        ],
+        "lógica compartilhada numa camada de serviço única para as duas interfaces": [
+          "wiki/desacoplamento-core",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/roteador-llm-agnostico",
+          "wiki/memoria-episodica-semantica",
+          "wiki/wiki-gardener",
+          "wiki/separacao-raw-wiki",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/custo-zero-portabilidade",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/roteamento-multimodelo"
+        ],
+        "separar entradas imutáveis brutas de páginas sintetizadas compiladas": [
+          "wiki/separacao-raw-wiki",
+          "wiki/wiki-gardener",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/roteamento-multimodelo",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/desacoplamento-core",
+          "wiki/memoria-episodica-semantica",
+          "wiki/roteador-llm-agnostico",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/escopo-mvp-fase1"
+        ],
+        "stack gratuita open-source portável compatível com Obsidian e Git": [
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteador-llm-agnostico",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/escopo-mvp-fase1",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/wiki-gardener",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/memoria-episodica-semantica",
+          "wiki/escrita-atomica-concorrencia"
+        ],
+        "nunca deixar arquivo pela metade: temporário e renomear atomicamente": [
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/wiki-gardener",
+          "wiki/memoria-episodica-semantica",
+          "wiki/separacao-raw-wiki",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/roteamento-multimodelo",
+          "wiki/custo-zero-portabilidade",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp"
+        ],
+        "validar ciclo capturar compilar consultar sem infraestrutura pesada": [
+          "wiki/escopo-mvp-fase1",
+          "wiki/roteador-llm-agnostico",
+          "wiki/roteamento-multimodelo",
+          "wiki/wiki-gardener",
+          "wiki/custo-zero-portabilidade",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/separacao-raw-wiki",
+          "wiki/interfaces-fastapi-mcp"
+        ],
+        "busca híbrida BM25 com similaridade vetorial no Postgres": [
+          "wiki/busca-hibrida-pgvector",
+          "wiki/custo-zero-portabilidade",
+          "wiki/escopo-mvp-fase1",
+          "wiki/wiki-gardener",
+          "wiki/roteador-llm-agnostico",
+          "wiki/roteamento-multimodelo",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/desacoplamento-core",
+          "wiki/memoria-episodica-semantica",
+          "wiki/separacao-raw-wiki"
+        ],
+        "modelos leves para triagem e fila para ingestão em lote sem travar": [
+          "wiki/roteamento-multimodelo",
+          "wiki/roteador-llm-agnostico",
+          "wiki/custo-zero-portabilidade",
+          "wiki/wiki-gardener",
+          "wiki/escopo-mvp-fase1",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/interfaces-fastapi-mcp",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/separacao-raw-wiki",
+          "wiki/memoria-episodica-semantica"
+        ],
+        "detectar links quebrados páginas órfãs e consolidar notas antigas": [
+          "wiki/wiki-gardener",
+          "wiki/separacao-raw-wiki",
+          "wiki/memoria-episodica-semantica",
+          "wiki/llm-wiki-wikilinks",
+          "wiki/custo-zero-portabilidade",
+          "wiki/roteamento-multimodelo",
+          "wiki/busca-hibrida-pgvector",
+          "wiki/escrita-atomica-concorrencia",
+          "wiki/escopo-mvp-fase1",
+          "wiki/interfaces-fastapi-mcp"
+        ]
+      }
+    }
+  ]
+}

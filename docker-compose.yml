@@ -1,0 +1,23 @@
+# Segundo Cérebro — Fase 2 (desenvolvimento)
+# Sobe SÓ o banco. A aplicação roda na máquina com:
+#   EMBEDDER=sentence-transformer uvicorn src.api.main:app --reload
+# (default EMBEDDER=fake roda sem modelo e sem banco, para testes.)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: segundo_cerebro
+      POSTGRES_USER: ${POSTGRES_USER:-sb_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sb_pass_dev}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-sb_user} -d segundo_cerebro"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:

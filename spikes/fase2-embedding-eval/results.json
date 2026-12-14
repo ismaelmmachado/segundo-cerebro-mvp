@@ -1,0 +1,55 @@
+[
+  {
+    "sistema": "BM25 (baseline)",
+    "MRR@10": 0.952,
+    "Hit@3": 1.0,
+    "ranks_4_a_10": [],
+    "falhas": []
+  },
+  {
+    "sistema": "vetorial:sentence-transformers/all-MiniLM-L6-v2",
+    "MRR@10": 0.75,
+    "Hit@3": 0.929,
+    "ranks_4_a_10": [],
+    "falhas": [
+      "trocar de provedor de IA sem mudar o código do sistema"
+    ]
+  },
+  {
+    "sistema": "híbrido-RRF:sentence-transformers/all-MiniLM-L6-v2",
+    "MRR@10": 0.866,
+    "Hit@3": 0.929,
+    "ranks_4_a_10": [
+      "trocar de provedor de IA sem mudar o código do sistema"
+    ],
+    "falhas": []
+  },
+  {
+    "sistema": "vetorial:intfloat/multilingual-e5-small",
+    "MRR@10": 1.0,
+    "Hit@3": 1.0,
+    "ranks_4_a_10": [],
+    "falhas": []
+  },
+  {
+    "sistema": "híbrido-RRF:intfloat/multilingual-e5-small",
+    "MRR@10": 1.0,
+    "Hit@3": 1.0,
+    "ranks_4_a_10": [],
+    "falhas": []
+  },
+  {
+    "sistema": "vetorial:BAAI/bge-m3",
+    "MRR@10": 1.0,
+    "Hit@3": 1.0,
+    "ranks_4_a_10": [],
+    "falhas": []
+  },
+  {
+    "sistema": "híbrido-RRF:BAAI/bge-m3",
+    "MRR@10": 1.0,
+    "Hit@3": 1.0,
+    "ranks_4_a_10": [],
+    "falhas": []
+  }
+]
