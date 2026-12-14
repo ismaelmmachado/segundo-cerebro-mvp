@@ -1,0 +1,86 @@
+# Segundo Cérebro
+
+Sistema pessoal self-hosted para captura e consulta de notas e referências.
+Markdown é a fonte da verdade; todo índice (em memória, ou Postgres/pgvector
+quando habilitado) é derivado reconstruível.
+
+## Estrutura de Pastas
+
+```
+segundo-cerebro/
+├── brain/                  # Dados persistentes (criado automaticamente)
+│   ├── raw/                # Capturas brutas (arquivos .md com frontmatter YAML)
+│   └── wiki/               # Páginas da wiki (Markdown + index.md + log.md)
+├── src/
+│   ├── api/                # Aplicação FastAPI (uvicorn)
+│   │   └── main.py
+│   ├── core/
+│   │   ├── storage.py      # Leitura/escrita, atomicidade, path guard, index.md
+│   │   └── search_index.py # Interface SearchIndex + InMemorySearchIndex
+│   ├── models.py           # Schemas Pydantic v2
+│   └── config.py           # Único ponto de leitura de variáveis de ambiente
+├── .env.example            # Variáveis de ambiente (EMBEDDER, POSTGRES_*, LLM_*)
+├── requirements.txt        # Dependências (fastapi, uvicorn, pydantic, sentence-transformers, openai, unidecode, pytest)
+├── .gitignore
+└── docs/
+    ├── spec.md
+    ├── architecture.md
+    └── adr/0001-embedder-canonico-e-indice-reconstruivel.md
+```
+
+## Endpoints
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/health` | Status do serviço (+ modelo e contagem do índice) |
+| POST | `/capture` | Captura nota em `brain/raw/` (body: `{content, title?, tags?}`) |
+| GET | `/wiki` | Lista páginas wiki + `index_content` |
+| GET | `/wiki/{path}` | Lê página wiki (404 se inexistente) |
+| PUT | `/wiki/{path}` | Cria/atualiza página wiki (body: `{content, summary}`, validado por `WikiPageRequest`) |
+| GET | `/search` | Busca `?q=` em raw e wiki; `?mode=bm25\|vector\|hybrid` (default `hybrid`) |
+| POST | `/search/reindex` | Reconstrói o índice a partir de `brain/` |
+
+## Variáveis de ambiente
+
+Copie `.env.example` para `.env` (ou exporte). O código lê tudo via `src/config.py`.
+
+| Variável | Default | Uso |
+|-----------|---------|-----|
+| `EMBEDDER` | `fake` | `fake` (determinístico, sem rede) ou `sentence-transformer` (modelo e5-small) |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_HOST`, `POSTGRES_PORT` | `sb_user`/`sb_pass_dev`/`segundo_cerebro`/`localhost`/`5432` | Postgres (pgvector, TASK-007) |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | `http://localhost:4000`/`sk-local-dev`/`omni` | Roteador LLM (compilação, TASK-005) |
+| `BRAIN_DIR` | raiz do projeto + `/brain` | Diretório de dados |
+| `MODE` | `dev` | Modo da aplicação |
+
+## Status atual
+
+Implementado: captura, wiki manual, busca textual/híbrida em memória (BM25 +
+cosseno + RRF), atomicidade de escrita, path guard, `id` UUID, índice
+regenerado, listagem recursiva e testes isolados (Fase 1 + parte da Fase 2).
+
+Ainda não implementado (por design ou por gatilho): compilação por LLM
+(TASK-005), servidor MCP (TASK-006) e o default do Postgres/pgvector
+(TASK-007). O código de `PgVectorSearchIndex` existe atrás da interface
+`SearchIndex`, mas não é promovido a default porque o corpus real
+(`brain/raw/`) tem menos de 10 notas — ver `docs/architecture.md` §6.
+
+## Execução Rápida
+
+```bash
+pip install -r requirements.txt
+
+# Inicializa brain/raw/, brain/wiki/, brain/wiki/index.md e brain/wiki/log.md
+python -c "from src.core.storage import ensure_dirs; ensure_dirs()"
+
+# Subir a API FastAPI
+uvicorn src.api.main:app --reload
+```
+
+## Testes
+
+```bash
+python3 -m pytest tests/ -q
+```
+
+Os testes usam diretórios temporários (`tmp_path`); não apagam os dados reais
+de `brain/`.

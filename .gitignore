@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dados (fonte da verdade, não versionados)
+brain/
+
+# Segredos locais
+.env
