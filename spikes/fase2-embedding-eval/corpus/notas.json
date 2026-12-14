@@ -1,0 +1,152 @@
+{
+  "notas": [
+    {
+      "id": "concorrencia-otimista",
+      "titulo": "Concorrência otimista em páginas wiki",
+      "tags": ["wiki", "concorrencia"],
+      "texto": "Para evitar que dois agentes sobrescrevam a mesma página da wiki quando editam ao mesmo tempo, podemos usar controle de concorrência otimista: cada edição carrega o hash SHA-256 do conteúdo que o editor leu. Se o hash atual no disco for diferente, a escrita é rejeitada e o cliente precisa reler a página antes de tentar de novo. É a mesma ideia de um campo de versão em bancos de dados."
+    },
+    {
+      "id": "nota-episodica",
+      "titulo": "Memória episódica versus memória semântica",
+      "tags": ["memoria", "conceitos"],
+      "texto": "Memória episódica registra eventos datados: o que aconteceu, quando e onde. Memória semântica guarda fatos gerais e atemporais sobre o mundo, sem referência ao episódio em que foram aprendidos. Um segundo cérebro precisa dos dois tipos: episódica para o contexto das decisões tomadas, semântica para o conhecimento consolidado que delas emerge."
+    },
+    {
+      "id": "pgvector-busca-hibrida",
+      "titulo": "Busca híbrida com PostgreSQL e pgvector",
+      "tags": ["postgres", "busca"],
+      "texto": "Uma busca híbrida combina correspondência lexical (BM25 sobre texto completo) com similaridade vetorial de embeddings. Os arquivos Markdown continuam sendo a fonte legível da verdade, sincronizada com Git, enquanto o PostgreSQL com pgvector guarda apenas os embeddings e metadados indexados a partir deles."
+    },
+    {
+      "id": "chunking",
+      "titulo": "Chunking de documentos para embedding",
+      "tags": ["embeddings", "conceitos"],
+      "texto": "Documentos longos devem ser divididos em trechos menores antes da vetorização, porque cada modelo de embedding tem um limite de tokens e porque trechos focados produzem resultados de busca mais precisos. A estratégia mais comum divide por títulos e parágrafos, preservando o índice do trecho e o caminho do arquivo de origem."
+    },
+    {
+      "id": "wikilinks-quebrados",
+      "titulo": "Links quebrados e páginas órfãs na wiki",
+      "tags": ["wiki", "manutencao"],
+      "texto": "Uma [[wikilink]] aponta para uma página que ainda não existe, e uma página órfã é aquela que ninguém referencia. O Wiki Gardener é a rotina que varre a wiki procurando links quebrados, páginas órfãs e páginas grandes demais que mereceriam ser divididas em subpáginas."
+    },
+    {
+      "id": "captura-frontmatter",
+      "titulo": "Formato das capturas no raw",
+      "tags": ["captura", "raw"],
+      "texto": "Cada captura bruta é salva em brain/raw/ com nome contendo a data e um slug derivado do título, mais um frontmatter YAML com id, data de criação, origem e tags. O campo compiled indica se a nota já foi transformada em página da wiki pela compilação incremental."
+    },
+    {
+      "id": "roteador-llm",
+      "titulo": "Roteador OpenAI-compatível para LLMs",
+      "tags": ["llm", "infra"],
+      "texto": "O sistema chama modelos de linguagem por uma única base URL compatível com a API da OpenAI, configurada por variável de ambiente. Assim é possível trocar entre OmniRoute, LiteLLM, Ollama local ou um provedor em nuvem sem alterar código: modelos leves cuidam da triagem e modelos de raciocínio cuidam da síntese."
+    },
+    {
+      "id": "armazenamento-atomico",
+      "titulo": "Escrita atômica de arquivos",
+      "tags": ["arquivos", "conceitos"],
+      "texto": "Para nunca deixar um arquivo Markdown pela metade em caso de falha de energia ou queda do processo, a escrita deve ser atômica: escreve-se num arquivo temporário no mesmo diretório e depois renomeia-se por cima do destino. No mesmo disco, a renomeação é uma operação única e indivisível do sistema operacional."
+    },
+    {
+      "id": "segunda-brain-visao",
+      "titulo": "Visão geral do Segundo Cérebro",
+      "tags": ["visao", "projeto"],
+      "texto": "O Segundo Cérebro é um sistema pessoal de gestão de conhecimento, self-hosted e gratuito, com dois núcleos: a captura rápida de notas e referências e uma LLM-Wiki viva mantida por modelos de linguagem a partir das fontes brutas. Tudo é acessível por API REST e por um servidor MCP para agentes de IA."
+    },
+    {
+      "id": "embeddings-pt",
+      "titulo": "Embeddings em português",
+      "tags": ["embeddings", "portugues"],
+      "texto": "Nem todo modelo de embedding funciona bem em português. Modelos multilíngues ou treinados originalmente com português tendem a recuperar melhor consultas na língua do que modelos monolíngues em inglês. A escolha do modelo deve ser validada com consultas reais em português antes de indexar a base inteira."
+    },
+    {
+      "id": "fila-ingestao",
+      "titulo": "Fila assíncrona para ingestão em lote",
+      "tags": ["infra", "fila"],
+      "texto": "Ingerir PDFs, artigos web e transcrições em lote pode demorar; por isso a ingestão deve rodar numa fila assíncrona em segundo plano em vez de travar a requisição HTTP. Uma asyncio.Queue com um worker simples no próprio processo FastAPI resolve o MVP antes de qualquer broker externo."
+    },
+    {
+      "id": "rrf-fusao",
+      "titulo": "Fusão de rankings com Reciprocal Rank Fusion",
+      "tags": ["busca", "conceitos"],
+      "texto": "Quando se combinam resultados de busca lexical e de busca vetorial, somar os scores brutos é um erro porque as escalas são incompatíveis. O Reciprocal Rank Fusion combina apenas as posições nos rankings: cada documento soma 1/(k + posição) vindo de cada lista, o que torna a fusão robusta sem normalização arbitrária."
+    },
+    {
+      "id": "reindexacao-idempotente",
+      "titulo": "Reindexação idempotente a partir do Markdown",
+      "tags": ["infra", "embeddings"],
+      "texto": "Como os arquivos Markdown são a fonte da verdade, o índice vetorial precisa ser reconstruível a qualquer momento: apagar os chunks de um arquivo e inserí-los de novo, guiado por um hash do conteúdo, torna a reindexação idempotente. Se o banco sumir, basta rodar a reindexação sobre brain/ inteira."
+    },
+    {
+      "id": "arquitetura-desacoplada",
+      "titulo": "Desacoplamento entre interfaces e núcleo",
+      "tags": ["arquitetura", "projeto"],
+      "texto": "A lógica de negócio — captura, busca, leitura e compilação — mora num núcleo compartilhado, e tanto a API REST quanto o servidor MCP são adaptadores finos sobre ele. Isso evita duplicação e permite trocar uma interface sem tocar nas regras."
+    },
+    {
+      "id": "testes-mock-llm",
+      "titulo": "Testar o fluxo de compilação com mock de LLM",
+      "tags": ["testes", "llm"],
+      "texto": "Nos testes do fluxo de compilação incremental, a resposta do modelo de linguagem deve ser simulada (mock), porque o teste precisa ser rápido, determinístico e independente de rede. O que se valida é o comportamento do sistema diante da resposta, não a resposta em si."
+    }
+  ],
+  "consultas": [
+    {
+      "consulta": "como evitar que dois agentes sobrescrevam a mesma página ao mesmo tempo?",
+      "esperados": ["concorrencia-otimista"]
+    },
+    {
+      "consulta": "diferença entre guardar eventos datados e guardar fatos gerais",
+      "esperados": ["nota-episodica"]
+    },
+    {
+      "consulta": "combinar busca por palavras-chave com busca por significado",
+      "esperados": ["pgvector-busca-hibrida", "rrf-fusao"]
+    },
+    {
+      "consulta": "dividir documentos longos em trechos antes de vetorizar",
+      "esperados": ["chunking"]
+    },
+    {
+      "consulta": "páginas que ninguém referencia e links para páginas inexistentes",
+      "esperados": ["wikilinks-quebrados"]
+    },
+    {
+      "consulta": "quais metadados uma nota capturada carrega no cabeçalho?",
+      "esperados": ["captura-frontmatter"]
+    },
+    {
+      "consulta": "trocar de provedor de IA sem mudar o código do sistema",
+      "esperados": ["roteador-llm"]
+    },
+    {
+      "consulta": "nunca deixar arquivo pela metade se cair a energia",
+      "esperados": ["armazenamento-atomico"]
+    },
+    {
+      "consulta": "processar muitos PDFs sem travar as requisições",
+      "esperados": ["fila-ingestao"]
+    },
+    {
+      "consulta": "somar resultados de rankings com escalas diferentes",
+      "esperados": ["rrf-fusao"]
+    },
+    {
+      "consulta": "reconstruir o índice se o banco for apagado",
+      "esperados": ["reindexacao-idempotente"]
+    },
+    {
+      "consulta": "quão bem o modelo entende português?",
+      "esperados": ["embeddings-pt"]
+    },
+    {
+      "consulta": "testar sem depender da rede nem do modelo real",
+      "esperados": ["testes-mock-llm"]
+    },
+    {
+      "consulta": "uma única lógica para API e para agentes de IA",
+      "esperados": ["arquitetura-desacoplada"]
+    }
+  ]
+}

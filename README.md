@@ -54,15 +54,24 @@ Copie `.env.example` para `.env` (ou exporte). O código lê tudo via `src/confi
 
 ## Status atual
 
-Implementado: captura, wiki manual, busca textual/híbrida em memória (BM25 +
-cosseno + RRF), atomicidade de escrita, path guard, `id` UUID, índice
-regenerado, listagem recursiva e testes isolados (Fase 1 + parte da Fase 2).
+Implementado (Fase 1 + parte da Fase 2):
+- captura e wiki (manual), busca textual/híbrida em memória (BM25 + cosseno + RRF);
+- escrita atômica (temp no mesmo diretório + rename), `id` UUID, colisão de
+  filename no mesmo segundo não sobrescreve, guarda de path traversal;
+- `ensure_dirs` cria `brain/raw/`, `brain/wiki/`, `index.md` e `log.md`;
+- `PUT /wiki` valida o corpo com `WikiPageRequest` e regenera `index.md`;
+- listagem recursiva da wiki (excluindo `index.md`/`log.md`);
+- `search_brain` legado removido (uma única implementação de busca);
+- testes isolados em `tmp_path` (sem `rmtree` no `brain/` real), incluindo
+  os edge cases E1–E14 da spec (`docs/spec.md`).
 
 Ainda não implementado (por design ou por gatilho): compilação por LLM
-(TASK-005), servidor MCP (TASK-006) e o default do Postgres/pgvector
+(TASK-005), servidor MCP (TASK-006) e o **default** do Postgres/pgvector
 (TASK-007). O código de `PgVectorSearchIndex` existe atrás da interface
-`SearchIndex`, mas não é promovido a default porque o corpus real
-(`brain/raw/`) tem menos de 10 notas — ver `docs/architecture.md` §6.
+`SearchIndex` (schema §3.3: `vector(384)`, FTS PT-BR, RRF com guarda
+anti-contaminação; driver psycopg só neste módulo), mas não é promovido a
+default porque o corpus real (`brain/raw/`) tem menos de 10 notas — ver
+`docs/architecture.md` §6 e `docs/pgvector-bloqueio.md`.
 
 ## Execução Rápida
 
