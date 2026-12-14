@@ -3,15 +3,24 @@
 Responsável por:
 - Leitura/escrita em brain/raw/ (notas brutas)
 - Leitura/escrita em brain/wiki/ (páginas compiladas/manuais)
-- Busca textual case-insensitive
 - Geração de index.md
+- Busca via SearchIndex (src/core/search_index.py)
+
+Regras de integridade (spec R5, R9, R10, R11):
+- Escrita atômica (temp no mesmo diretório + os.replace).
+- id da captura = UUID4; colisão de filename no mesmo segundo não sobrescreve.
+- Caminhos de wiki são resolvidos dentro de brain/wiki/ (path traversal rejeitado).
+- index.md e log.md são arquivos de sistema, não páginas.
 """
 
 import os
 import re
-import yaml
+import tempfile
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+
+import yaml
 
 try:
     from unidecode import unidecode
@@ -19,20 +28,80 @@ except ImportError:
     def unidecode(text):  # fallback
         return text
 
+try:
+    from .. import config
+except ImportError:  # import direto quando src/ está no sys.path
+    import config
 
-# Resolver caminhos relativos à raiz do projeto (onde está brain/)
-# src/core/storage.py -> raiz do projeto
-PROJECT_ROOT = Path(__file__).parent.parent.parent
-BRAIN_DIR = PROJECT_ROOT / "brain"
-RAW_DIR = BRAIN_DIR / "raw"
-WIKI_DIR = BRAIN_DIR / "wiki"
 
+# ---------------------------------------------------------------------------
+# Helpers internos
+# ---------------------------------------------------------------------------
 
 def ensure_dirs():
-    """Criar brain/raw/ e brain/wiki/ se não existirem."""
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-    WIKI_DIR.mkdir(parents=True, exist_ok=True)
+    """Criar brain/raw/, brain/wiki/, brain/wiki/index.md e brain/wiki/log.md."""
+    config.ensure_dirs()
 
+
+def _atomic_write(path: Path, content: str) -> None:
+    """Escreve `content` em `path` de forma atômica.
+
+    Cria um arquivo temporário no mesmo diretório e usa os.replace
+    (rename), então um crash no meio nunca deixa o arquivo corrompido.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(path.parent), prefix=path.name + ".", suffix=".tmp"
+    )
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+def _safe_wiki_path(path: str) -> Path:
+    """Resolve `path` dentro de brain/wiki/, rejeitando traversal/absolute.
+
+    Lança ValueError se o caminho saísse da raiz da wiki (ex.: `../`,
+    caminhos absolutos ou symlinks que escapam).
+    """
+    if not isinstance(path, str) or not path.strip():
+        raise ValueError(f"Caminho inválido: {path!r}")
+    pure = Path(path)
+    if pure.is_absolute() or ".." in pure.parts:
+        raise ValueError(f"Caminho inválido: {path!r}")
+    wiki_root = config.get_wiki_dir().resolve()
+    candidate = (wiki_root / pure).resolve()
+    if candidate != wiki_root and wiki_root not in candidate.parents:
+        raise ValueError(f"Caminho fora da wiki: {path!r}")
+    return candidate
+
+
+def _page_title(f: Path, text: str) -> str:
+    """Título da página: frontmatter title, primeiro heading ou stem."""
+    try:
+        if text.startswith("---\n"):
+            parts = text.split("---\n", 2)
+            if len(parts) >= 2:
+                frontmatter = yaml.safe_load(parts[1])
+                if isinstance(frontmatter, dict) and frontmatter.get("title"):
+                    return str(frontmatter["title"])
+    except Exception:
+        pass
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            return stripped.lstrip("#").strip()
+    return f.stem
+
+
+# ---------------------------------------------------------------------------
+# slug
+# ---------------------------------------------------------------------------
 
 def slugify(text: str) -> str:
     """Converte um título em slug (lowercase, hífens, sem acentos)."""
@@ -45,10 +114,15 @@ def slugify(text: str) -> str:
     return text
 
 
+# ---------------------------------------------------------------------------
+# Captura (brain/raw/)
+# ---------------------------------------------------------------------------
+
 def capture_note(content: str, title: str = "", tags: list = None) -> dict:
     """Capturar nota em brain/raw/ com frontmatter YAML.
 
-    Retorna dict com metadata: id, created_at, file_path, source, tags.
+    O id é UUID4 e o nome do arquivo é único (colisão no mesmo segundo
+    ganha sufixo de UUID, nunca sobrescreve).
     """
     if tags is None:
         tags = []
@@ -56,11 +130,15 @@ def capture_note(content: str, title: str = "", tags: list = None) -> dict:
     now = datetime.now(timezone.utc)
     slug = slugify(title) if title else slugify(content[:50])
     timestamp = now.strftime("%Y-%m-%d_%H%M%S")
-    filename = f"{timestamp}_{slug}.md"
-    file_path = RAW_DIR / filename
+    base = f"{timestamp}_{slug}"
+    raw_dir = config.get_raw_dir()
+    file_path = raw_dir / f"{base}.md"
+    # Colisão de filename no mesmo segundo com mesmo slug: sufixo de UUID.
+    while file_path.exists():
+        file_path = raw_dir / f"{base}_{uuid.uuid4().hex[:8]}.md"
 
     metadata = {
-        "id": str(hash(file_path)),
+        "id": str(uuid.uuid4()),
         "created_at": now.isoformat(),
         "source": "capture",
         "tags": tags,
@@ -78,7 +156,7 @@ def capture_note(content: str, title: str = "", tags: list = None) -> dict:
     lines.append("---\n")
     lines.append(content)
 
-    file_path.write_text("\n".join(lines), encoding="utf-8")
+    _atomic_write(file_path, "\n".join(lines))
 
     return {
         "id": metadata["id"],
@@ -89,31 +167,33 @@ def capture_note(content: str, title: str = "", tags: list = None) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Wiki (brain/wiki/)
+# ---------------------------------------------------------------------------
+
 def list_wiki_pages() -> list[dict]:
-    """Listar páginas da wiki, retornando path e metadata (data de criação)."""
+    """Listar páginas da wiki de forma recursiva.
+
+    `index.md` e `log.md` não são páginas (spec R8).
+    """
     ensure_dirs()
     pages = []
-    if not WIKI_DIR.exists():
+    wiki_dir = config.get_wiki_dir()
+    if not wiki_dir.exists():
         return pages
-    for f in sorted(WIKI_DIR.glob("*.md")):
-        # log.md não é uma página wiki
-        if f.name == "log.md":
+    for f in sorted(wiki_dir.rglob("*.md")):
+        if f.name in ("log.md", "index.md"):
             continue
-        metadata = {
-            "path": f.name,
-            "created_at": datetime.fromtimestamp(f.stat().st_ctime).isoformat(),
-        }
-        # Tentar ler frontmatter se existir
         try:
             text = f.read_text(encoding="utf-8")
-            if text.startswith("---\n"):
-                parts = text.split("---\n", 2)
-                if len(parts) >= 2:
-                    frontmatter = yaml.safe_load(parts[1])
-                    if frontmatter and frontmatter.get("title"):
-                        metadata["title"] = frontmatter["title"]
         except Exception:
-            pass
+            continue
+        rel = f.relative_to(wiki_dir).as_posix()
+        metadata = {
+            "path": rel,
+            "created_at": datetime.fromtimestamp(f.stat().st_ctime).isoformat(),
+            "title": _page_title(f, text),
+        }
         pages.append(metadata)
     return pages
 
@@ -121,7 +201,10 @@ def list_wiki_pages() -> list[dict]:
 def read_wiki_page(path: str) -> dict:
     """Ler página wiki específica pelo seu slug/caminho."""
     ensure_dirs()
-    file_path = WIKI_DIR / path
+    try:
+        file_path = _safe_wiki_path(path)
+    except ValueError:
+        return {"error": f"Invalid path: {path}"}
     if not file_path.exists():
         return {"error": f"Page not found: {path}"}
     content = file_path.read_text(encoding="utf-8")
@@ -129,107 +212,27 @@ def read_wiki_page(path: str) -> dict:
 
 
 def update_wiki_page(path: str, content: str, summary: str = "") -> dict:
-    """Criar ou atualizar página wiki, registrando no log.md."""
+    """Criar ou atualizar página wiki, registrar no log e regenerar index.md."""
     ensure_dirs()
-    file_path = WIKI_DIR / path
+    try:
+        file_path = _safe_wiki_path(path)
+    except ValueError:
+        return {"error": f"Invalid path: {path}"}
     file_path.parent.mkdir(parents=True, exist_ok=True)
 
-    now = datetime.now(timezone.utc)
-    # Escrever conteúdo
-    file_path.write_text(content, encoding="utf-8")
+    _atomic_write(file_path, content)
 
-    # Registrar no log
-    log_path = WIKI_DIR / "log.md"
+    # Registrar no log (append-only)
+    log_path = config.get_wiki_dir() / "log.md"
+    now = datetime.now(timezone.utc)
     entry = f"- {now.isoformat()} - {summary} - {path}\n"
-    if log_path.exists():
-        # Append
-        with open(log_path, "a", encoding="utf-8") as lf:
-            lf.write(entry)
-    else:
-        # Criar novo
-        log_path.write_text(entry, encoding="utf-8")
+    with open(log_path, "a", encoding="utf-8") as lf:
+        lf.write(entry)
+
+    # Regenerar index.md (a wiki é derivada; PUT atualiza o índice)
+    _atomic_write(config.get_wiki_dir() / "index.md", generate_index())
 
     return read_wiki_page(path)
-
-
-def search_brain(query: str) -> dict:
-    """Busca textual case-insensitive por palavras-chave e tags em brain/raw/ e brain/wiki/.
-
-    Returns matches from both raw and wiki directories.
-    """
-    ensure_dirs()
-    query_lower = query.lower()
-    results = {"raw": [], "wiki": []}
-
-    # Buscar em raw/
-    if RAW_DIR.exists():
-        for f in RAW_DIR.glob("*.md"):
-            try:
-                content = f.read_text(encoding="utf-8")
-                if query_lower in content.lower():
-                    # Extrair snippet (primeira linha com match)
-                    snippet = extract_snippet(content, query)
-                    results["raw"].append({
-                        "path": f.name,
-                        "snippet": snippet,
-                        "matched_terms": _find_match_terms(content, query),
-                    })
-            except Exception:
-                pass
-
-    # Buscar em wiki/
-    if WIKI_DIR.exists():
-        for f in WIKI_DIR.glob("*.md"):
-            try:
-                content = f.read_text(encoding="utf-8")
-                if query_lower in content.lower():
-                    snippet = extract_snippet(content, query)
-                    results["wiki"].append({
-                        "path": f.name,
-                        "snippet": snippet,
-                        "matched_terms": _find_match_terms(content, query),
-                    })
-            except Exception:
-                pass
-
-    return results
-
-
-def extract_snippet(content: str, query: str, max_chars: int = 120) -> str:
-    """Extrair um snippet ao redor da primeira ocorrência da query."""
-    query_lower = query.lower()
-    content_lower = content.lower()
-    idx = content_lower.find(query_lower)
-    if idx == -1:
-        return ""
-    start = max(0, idx - 60)
-    end = min(len(content), idx + len(query) + 60)
-    snippet = content[start:end]
-    # Truncation indicators
-    if start > 0:
-        snippet = "..." + snippet
-    if end < len(content):
-        snippet = snippet + "..."
-    return snippet
-
-
-def _find_match_terms(content: str, query: str) -> list[str]:
-    """Encontrar termos individuais que fizeram match."""
-    import re as re_mod
-    query_words = re_mod.findall(r"\b\w+\b", query.lower())
-    content_lower = content.lower()
-    terms = []
-    for word in query_words:
-        # Busca palavra por palavra
-        pattern = r"\b" + re_mod.escape(word) + r"\b"
-        matches = re_mod.finditer(pattern, content_lower)
-        for m in matches:
-            # Encontrar a palavra original (com case preservada)
-            original_pattern = r"\b" + re_mod.escape(m.group()) + r"\b"
-            orig_match = re_mod.search(original_pattern, content)
-            if orig_match and orig_match.group() not in terms:
-                terms.append(orig_match.group())
-    return terms
 
 
 def generate_index() -> str:

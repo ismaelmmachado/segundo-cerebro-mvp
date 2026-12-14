@@ -8,3 +8,6 @@ brain/
 
 # Segredos locais
 .env
+
+# Arquivos de trabalho
+.scratch/

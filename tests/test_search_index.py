@@ -222,3 +222,51 @@ def test_reindex_removes_deleted_documents(tmp_path):
 
     assert summary["removed"] == 1
     assert index.search("postgresql", mode="hybrid") == []
+
+
+def test_chunk_text_long_paragraph_is_fatted_by_window():
+    """E13: parágrafo gigante é fatiado por janela de 1200 chars."""
+    paragraph = "x" * 1500
+    chunks = chunk_text(paragraph)
+    assert len(chunks) > 1
+    assert all(len(c) <= 1200 for c in chunks)
+
+
+def test_reindex_invalid_frontmatter_still_indexes(tmp_path):
+    """E10: frontmatter YAML inválido é tratado como sem frontmatter."""
+    brain = tmp_path / "brain"
+    (brain / "raw").mkdir(parents=True)
+    (brain / "wiki").mkdir(parents=True)
+    (brain / "raw" / "nota.md").write_text(
+        "---\nid: [incompleto\n---\n# Título da nota\n\nConteúdo sobre PostgreSQL.\n",
+        encoding="utf-8",
+    )
+
+    index = InMemorySearchIndex(FakeEmbedder(dimension=64))
+    summary = reindex_from_brain(index, brain)
+
+    assert summary["indexed"] == 1
+    hits = index.search("Título da nota", mode="bm25")
+    assert hits, "título (heading) deve ser usado quando frontmatter é inválido"
+
+
+def test_reindex_with_different_model_rebuilds_index_fully(tmp_path):
+    """E7: troca de embedder limpa o índice e reindexa tudo."""
+    brain = tmp_path / "brain"
+    (brain / "raw").mkdir(parents=True)
+    (brain / "wiki").mkdir(parents=True)
+    (brain / "raw" / "nota.md").write_text(
+        "# Título\n\nConteúdo sobre PostgreSQL e vetores.\n", encoding="utf-8"
+    )
+
+    index = InMemorySearchIndex(FakeEmbedder(dimension=64))
+    reindex_from_brain(index, brain)
+
+    # Troca o modelo: tudo deve ser reindexado (zero skip)
+    index.embedder = FakeEmbedder(dimension=64, model_name="outro-modelo")
+    summary = reindex_from_brain(index, brain)
+
+    assert summary["indexed"] == 1
+    assert summary["skipped"] == 0
+    assert index.embedding_model == "outro-modelo"
+    assert index.embedder.calls >= 1

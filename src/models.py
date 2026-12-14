@@ -10,11 +10,23 @@ class SourceEnum(str):
     WIKI = "wiki"
 
 
+def _validate_content_not_blank(v: str) -> str:
+    """content vazio ou só espaços é inválido (spec E1)."""
+    if not v.strip():
+        raise ValueError("content não pode ser vazio ou só espaços")
+    return v
+
+
 class CaptureRequest(BaseModel):
     """Requisição para capturar uma nota bruta."""
     content: str = Field(..., min_length=1, description="Conteúdo da nota em Markdown")
     title: str = Field(default="", description="Título opcional da nota")
     tags: list[str] = Field(default=[], description="Lista de tags")
+
+    @field_validator("content")
+    @classmethod
+    def _not_blank(cls, v: str) -> str:
+        return _validate_content_not_blank(v)
 
 
 class CaptureResponse(BaseModel):
@@ -59,3 +71,8 @@ class WikiPageRequest(BaseModel):
     """Requisição para criar/atualizar uma página wiki."""
     content: str = Field(..., min_length=1, description="Conteúdo Markdown da página")
     summary: str = Field(default="", description="Resumo da alteração")
+
+    @field_validator("content")
+    @classmethod
+    def _not_blank(cls, v: str) -> str:
+        return _validate_content_not_blank(v)

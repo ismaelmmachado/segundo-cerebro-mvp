@@ -23,9 +23,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Protocol, Tuple, Dict, Optional
  
-import psycopg2
-import psycopg2.extras
-from psycopg2.extras import RealDictCursor
  
 # ---------------------------------------------------------------------------
 # Embedders
@@ -439,7 +436,8 @@ def reindex_from_brain(index, brain_dir: Path) -> dict:
         if not directory.exists():
             continue
         for path in sorted(directory.glob("*.md")):
-            if path.name == "log.md":
+            # index.md e log.md não são documentos da wiki (spec R8)
+            if path.name in ("log.md", "index.md"):
                 continue
             doc = _parse_markdown_file(path, source_type)
             key = (doc["source_type"], doc["source_path"])

@@ -99,6 +99,17 @@ def get_postgres_port() -> int:
         return DEFAULT_POSTGRES_PORT
 
 
+def get_postgres_dsn() -> str:
+    """DSN de conexão Postgres a partir das variáveis POSTGRES_*."""
+    return "{}:{}@{}:{}/{}".format(
+        get_postgres_user(),
+        get_postgres_password(),
+        get_postgres_host(),
+        get_postgres_port(),
+        get_postgres_db(),
+    )
+
+
 # ---------------------------------------------------------------------------
 # Misc
 # ---------------------------------------------------------------------------
