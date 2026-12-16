@@ -10,12 +10,10 @@ tags: [backlog, tickets, python, automacao]
 
 Tickets pendentes para implementação futura. Cada ticket é independente e pode ser trabalhado sozinho.
 
-## Ticket 1 — Validador de wikilinks quebrados
-**Prioridade:** Alta  
-**Blocking edges:** Nenhum (pode ser o primeiro)  
-**Entrada:** Raiz do cofre  
-**Saída:** Lista de links `[[caminho]]` que não têm arquivo `.md` correspondente  
-**Critério de aceite:** Script Python rodado na raiz reporta todos os links quebrados sem modificar nenhum arquivo  
+## Ticket 1 — Validador de wikilinks quebrados ✅ CONCLUÍDO
+**Status:** Implementado e commitado (658753e)  
+**Arquivos:** `scripts/validate_wikilinks.py`, `scripts/test_validate_wikilinks.py`  
+**Critério de aceite:** Script rodado na raiz reporta links quebrados sem modificar nenhum arquivo.  
 
 ## Ticket 2 — Validador de frontmatter
 **Prioridade:** Alta  
