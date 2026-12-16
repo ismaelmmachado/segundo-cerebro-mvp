@@ -15,12 +15,10 @@ Tickets pendentes para implementação futura. Cada ticket é independente e pod
 **Arquivos:** `scripts/validate_wikilinks.py`, `scripts/test_validate_wikilinks.py`  
 **Critério de aceite:** Script rodado na raiz reporta links quebrados sem modificar nenhum arquivo.  
 
-## Ticket 2 — Validador de frontmatter
-**Prioridade:** Alta  
-**Blocking edges:** Nenhum  
-**Entrada:** Todas as notas `.md` do cofre  
-**Saída:** Relatório de notas com frontmatter ausente ou incompleto (status, tags, type, date, project)  
-**Critério de aceite:** Script verifica se o `type` do frontmatter confere com a pasta onde a nota está (conforme catálogo de tipos)  
+## Ticket 2 — Validador de frontmatter ✅ CONCLUÍDO
+**Status:** Implementado e commitado  
+**Arquivos:** `scripts/validate_frontmatter.py`, `scripts/test_validate_frontmatter.py`  
+**Critério de aceite:** Script rodado na raiz reporta notas com frontmatter ausente/incompleto e tipo inconsistente, sem modificar nenhum arquivo.  
 
 ## Ticket 3 — Lint do cofre (órfãos, stubs, duplicidades)
 **Prioridade:** Média  
