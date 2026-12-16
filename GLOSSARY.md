@@ -39,10 +39,14 @@ Todo tipo de nota tem um destino fixo no cofre:
 | `entity` | `Wiki/Entities/` | Pessoas, ferramentas, empresas |
 | `moc` | `Wiki/MOCs/` | Mapas de conteúdo temáticos |
 | `project` | `Projects/{nome}/` | Projeto ativo |
+| `task` | `Tasks/` | Tarefa pessoal ou de trabalho, com ou sem projeto |
 | `daily` | `Daily/` | Diário diário (`YYYY-MM-DD.md`) |
 | `meeting` | `Meetings/` | Reuniões e transcrições |
 | `decision` | `Decisions/` | Registros de decisões (ADRs) |
 | `personal` | `Personal/` | Contexto estável sobre o usuário |
+| `reference` | `Wiki/References/` | Referência externa como nota própria |
+| `receipt` | `Data/Receipts/` | Recibo ou comprovante |
+| `draft` | `Drafts/` | Rascunho de texto não finalizado |
 | `capture` | `Inbox/` | Captura rápida, a ser roteada depois |
 | `raw` | `Raw/` | Fonte bruta, imutável |
 

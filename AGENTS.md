@@ -10,9 +10,13 @@ Este arquivo define as normas, rotas e fluxos de trabalho deste Segundo Cérebro
 - `Personal/`: Contexto estável pessoal.
 - `Work/`: Processos de trabalho.
 - `Projects/{projeto}/`: Estrutura ativa por projeto.
+- `Tasks/`: Tarefas pessoais e de trabalho (com ou sem projeto).
+- `Drafts/`: Rascunhos de texto não finalizados.
 - `Decisions/`: Registros de decisões.
-- `Data/`: Dados estruturados/referências.
+- `Data/`: Dados estruturados e referências.
+- `Data/Receipts/`: Recibos e comprovantes.
 - `Wiki/Concepts/`: Conceitos e modelos mentais.
+- `Wiki/References/`: Referências externas como notas próprias.
 - `Wiki/Entities/`: Pessoas, ferramentas, empresas.
 - `Wiki/MOCs/`: Mapas de conteúdo.
 - `Archive/`: Conteúdo encerrado.
@@ -50,6 +54,7 @@ Veja a regra modular completa em `.agents/rules/hot-feedback.md`.
 ## Roteamento de Novas Notas
 - O **usuário define** onde cada nota nova fica. O agente pode sugerir, mas nunca decide o destino.
 - O fluxo padrão de captura é: anote primeiro no `Inbox/` (nota solta, tipo `capture`), depois o usuário ou o agente roteia para o destino final conforme o catálogo de tipos.
+- Exceção: tarefas ligadas a um projeto específico ficam dentro de `Projects/{nome}/`, não em `Tasks/`.
 - Consulte `GLOSSARY.md` e `Wiki/Concepts/catalogo-tipos-nota.md` para o catálogo fixo de tipos de nota e seus destinos.
 
 ## Dados do Usuário (Personal/)
