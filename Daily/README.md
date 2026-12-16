@@ -1,0 +1,3 @@
+# Diário
+
+Registros diários.
