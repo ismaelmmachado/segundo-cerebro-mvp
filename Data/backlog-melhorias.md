@@ -20,12 +20,10 @@ Tickets pendentes para implementação futura. Cada ticket é independente e pod
 **Arquivos:** `scripts/validate_frontmatter.py`, `scripts/test_validate_frontmatter.py`  
 **Critério de aceite:** Script rodado na raiz reporta notas com frontmatter ausente/incompleto e tipo inconsistente, sem modificar nenhum arquivo.  
 
-## Ticket 3 — Lint do cofre (órfãos, stubs, duplicidades)
-**Prioridade:** Média  
-**Blocking edges:** Ticket 1 (precisa saber se links existem antes de avaliar órfãos)  
-**Entrada:** Todas as notas `.md`  
-**Saída:** Notas órfãs (sem wikilink entrando), stubs (quase vazias), possíveis duplicidades  
-**Critério de aceite:** Relatório claro com caminho de cada problema encontrado  
+## Ticket 3 — Lint do cofre (órfãos, stubs, duplicidades) ✅ CONCLUÍDO
+**Status:** Implementado e commitado  
+**Arquivos:** `scripts/lint_cofre.py`, `scripts/test_lint_cofre.py`  
+**Critério de aceite:** Relatório claro com caminho de cada problema encontrado, sem modificar nenhum arquivo.  
 
 ## Ticket 4 — Gerador automático do `index.md`
 **Prioridade:** Média  
