@@ -42,7 +42,26 @@ Este arquivo define as normas, rotas e fluxos de trabalho deste Segundo Cérebro
 
 ## Divulgação Progressiva
 Em qualquer tarefa no cofre:
-1. Consultar primeiro `hot.md` e depois `index.md`.
+1. Consultar primeiro `AGENTS.md`, depois `hot.md` e depois `index.md`.
 2. Abrir apenas as notas diretamente relevantes ao assunto da tarefa (não ler o cofre inteiro).
 3. Não duplicar informações entre notas; usar `[[wikilinks]]` para conectar.
 Veja a regra modular completa em `.agents/rules/hot-feedback.md`.
+
+## Roteamento de Novas Notas
+- O **usuário define** onde cada nota nova fica. O agente pode sugerir, mas nunca decide o destino.
+- O fluxo padrão de captura é: anote primeiro no `Inbox/` (nota solta, tipo `capture`), depois o usuário ou o agente roteia para o destino final conforme o catálogo de tipos.
+- Consulte `GLOSSARY.md` e `Wiki/Concepts/catalogo-tipos-nota.md` para o catálogo fixo de tipos de nota e seus destinos.
+
+## Dados do Usuário (Personal/)
+- Informações sobre o usuário (nome, profissão, preferências e dados que mudam ao longo do tempo sobre a própria pessoa) ficam em `Personal/`.
+- O agente deve manter essas notas atualizadas quando o usuário fornecer novas informações.
+
+## Leitura por Agentes de IA
+Qualquer agente de IA que iniciar a leitura deste cofre deve seguir esta sequência:
+1. `AGENTS.md` — normas e roteamento
+2. `hot.md` — foco ativo e prioridades
+3. `index.md` — índice principal e links para áreas
+4. Abrir apenas notas relevantes ao assunto em questão
+
+## Leitura do Vocabulário
+Consulte `GLOSSARY.md` para o vocabulário compartilhado entre usuário e agentes.

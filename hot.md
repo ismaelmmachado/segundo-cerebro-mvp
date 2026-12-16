@@ -3,13 +3,17 @@
 Última atualização: 2026-12-16
 
 ## Foco ativo
-- [ ] Evolução do cofre: foco ativo e registro de feedback — contexto: [[Wiki/Concepts/evolucao-cofre]]
+- [x] Estrutura de proteções do cofre (Git, Raw/ só-leitura, regras de agente) — contexto: [[GLOSSARY]], [[AGENTS.md]]
+- [x] Glossário e catálogo fixo de tipos de nota — contexto: [[GLOSSARY]], [[Wiki/Concepts/catalogo-tipos-nota]]
 
 ## Prioridades imediatas
-- [ ] Validar estrutura inicial com o usuário — contexto: [[index.md]]
+- [ ] Criar nota pessoal do usuário em Personal/ — contexto: [[Personal/README]]
+- [ ] Validar que o catálogo de tipos cobre todas as necessidades de captura — contexto: [[Wiki/Concepts/catalogo-tipos-nota]]
 
 ## Itens em aberto
-- [ ] Popular Personal/, Work/ e Wiki/ com notas reais — contexto: [[Personal/README]]
+- [ ] Popular Wiki/ com conceitos e entidades reais — contexto: [[Wiki/Concepts/evolucao-cofre]]
+- [ ] Criar primeiros projetos em Projects/ — contexto: [[Projects/README]]
 
 ## Feedback recente (últimos 7 dias)
-- 2026-12-16: "prossiga" → validação do plano de evolução → assunto: [[Wiki/Concepts/evolucao-cofre]]
+- 2026-12-16: "ok confirmado" → confirmação de proteções (Git, Raw/ só-leitura) → assunto: [[AGENTS.md]]
+- 2026-12-16: Respostas sobre roteamento (usuário define destino, Inbox/ para captura, Personal/ para dados do usuário, agente lê AGENTS.md → hot.md → index.md, catálogo fixo) → assunto: [[GLOSSARY]]
