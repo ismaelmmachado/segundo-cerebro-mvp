@@ -25,12 +25,10 @@ Tickets pendentes para implementação futura. Cada ticket é independente e pod
 **Arquivos:** `scripts/lint_cofre.py`, `scripts/test_lint_cofre.py`  
 **Critério de aceite:** Relatório claro com caminho de cada problema encontrado, sem modificar nenhum arquivo.  
 
-## Ticket 4 — Gerador automático do `index.md`
-**Prioridade:** Média  
-**Blocking edges:** Nenhum  
-**Entrada:** Estrutura de pastas do cofre  
-**Saída:** `index.md` atualizado com links para todas as áreas e notas principais  
-**Critério de aceite:** `index.md` reflete a estrutura real de pastas e notas  
+## Ticket 4 — Gerador automático do `index.md` ✅ CONCLUÍDO
+**Status:** Implementado e commitado  
+**Arquivos:** `scripts/gerar_index.py`, `scripts/test_gerar_index.py`  
+**Critério de aceite:** Script gera conteúdo do index.md refletindo a estrutura real de pastas e notas, ignorando Raw/ e README.md, sem modificar nenhum outro arquivo.  
 
 ## Ticket 5 — Roteador do `Inbox/`
 **Prioridade:** Baixa  
