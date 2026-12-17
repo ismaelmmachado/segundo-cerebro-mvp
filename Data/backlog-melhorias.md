@@ -35,12 +35,10 @@ Tickets pendentes para implementação futura. Cada ticket é independente e pod
 **Arquivos:** `scripts/roteador_inbox.py`, `scripts/test_roteador_inbox.py`  
 **Critério de aceite:** Sugere destino final para cada nota no Inbox/ com base no frontmatter `type`, não move arquivos sem confirmação explícita.  
 
-## Ticket 6 — Gerador automático do `hot.md`
-**Prioridade:** Baixa  
-**Blocking edges:** Nenhum  
-**Entrada:** Datas de modificação dos arquivos do cofre  
-**Saída:** `hot.md` atualizado com foco ativo, prioridades e itens em aberto  
-**Critério de aceite:** `hot.md` resume o estado atual sem sobrescrever notas existentes  
+## Ticket 6 — Gerador automático do `hot.md` ✅ CONCLUÍDO
+**Status:** Implementado e commitado  
+**Arquivos:** `scripts/gerar_hot.py`, `scripts/test_gerar_hot.py`  
+**Critério de aceite:** Script gera conteúdo do hot.md baseado em arquivos recentes e tickets pendentes, sem sobrescrever notas existentes.  
 
 ## Regras gerais
 - Todos os scripts rodam localmente em Python.
