@@ -1,6 +1,30 @@
 """Linter do cofre: detecta órfãos, stubs e duplicidades.
 
-Não modifica nenhum arquivo. Apenas reporta problemas. Ignora Raw/.
+## Propósito
+Varre todas as notas `.md` do cofre (exceto `Raw/`) e reporta três classes de
+problemas de qualidade: notas órfãs, stubs e duplicidades de conteúdo.
+
+## O que faz
+- Detecta notas órfãs: sem wikilinks entrando E sem wikilinks saindo.
+- Detecta stubs: notas com 5 ou menos palavras no corpo (após remover frontmatter e títulos).
+- Detecta duplicidades: pares de notas com conteúdo normalizado idêntico.
+- Reporta problemas sem modificar nenhum arquivo.
+
+## O que não faz
+- Não modifica, move ou exclui nenhum arquivo do cofre.
+- Não corrige problemas automaticamente; apenas reporta.
+- Não analisa arquivos dentro de `Raw/` (fonte bruta imutável).
+
+## Exemplo de uso
+```bash
+python3 scripts/lint_cofre.py .
+```
+
+## Arquivos que lê
+- Todas as notas `.md` no cofre (exceto `Raw/`).
+
+## Arquivos que escreve
+- Nenhum. Apenas imprime relatório no terminal.
 """
 
 import os

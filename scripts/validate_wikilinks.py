@@ -1,7 +1,29 @@
 """Validador de wikilinks quebrados para o Segundo Cérebro.
 
-Lê notas .md e reporta links [[caminho]] que não apontam para um arquivo .md existente.
-Não modifica nenhum arquivo. Ignora a pasta Raw/ (fonte bruta imutável).
+## Propósito
+Varre todas as notas `.md` do cofre e reporta wikilinks `[[caminho]]` que não
+resolvem para um arquivo `.md` existente.
+
+## O que faz
+- Extrai todos os destinos de wikilinks de cada nota `.md` (exceto `Raw/`).
+- Resolve links tanto relativos à pasta da nota quanto relativos à raiz do cofre.
+- Reporta quais links estão quebrados, sem modificar nenhum arquivo.
+
+## O que não faz
+- Não modifica, move ou exclui nenhum arquivo do cofre.
+- Não corrige links automaticamente; apenas reporta.
+- Não valida arquivos dentro de `Raw/` (fonte bruta imutável).
+
+## Exemplo de uso
+```bash
+python3 scripts/validate_wikilinks.py .
+```
+
+## Arquivos que lê
+- Todas as notas `.md` no cofre (exceto `Raw/`).
+
+## Arquivos que escreve
+- Nenhum. Apenas imprime relatório no terminal.
 """
 
 import os

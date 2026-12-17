@@ -1,8 +1,31 @@
 """Validador de frontmatter para o Segundo Cérebro.
 
-Verifica se todas as notas .md possuem frontmatter YAML completo
-e se o campo 'type' confere com a pasta onde a nota está (conforme
-catálogo fixo de tipos). Não modifica nenhum arquivo. Ignora Raw/.
+## Propósito
+Varre todas as notas `.md` do cofre e reporta quais têm frontmatter YAML
+ausente ou incompleto, verificando se o campo `type` confere com a pasta
+onde a nota está (conforme catálogo fixo de tipos em `GLOSSARY.md`).
+
+## O que faz
+- Extrai o frontmatter YAML de cada nota `.md` (exceto `Raw/`).
+- Verifica se os campos obrigatórios estão presentes: `status`, `tags`, `type`, `date`, `project`.
+- Verifica se o valor de `type` é consistente com a pasta onde a nota está localizada.
+- Reporta problemas sem modificar nenhum arquivo.
+
+## O que não faz
+- Não modifica, move ou exclui nenhum arquivo do cofre.
+- Não corrige frontmatter automaticamente; apenas reporta.
+- Não valida arquivos dentro de `Raw/` (fonte bruta imutável).
+
+## Exemplo de uso
+```bash
+python3 scripts/validate_frontmatter.py .
+```
+
+## Arquivos que lê
+- Todas as notas `.md` no cofre (exceto `Raw/`).
+
+## Arquivos que escreve
+- Nenhum. Apenas imprime relatório no terminal.
 """
 
 import os

@@ -10,8 +10,14 @@ project: n/a
 
 Referências externas como notas próprias.
 
-## Áreas
-- (a preencher)
+## Quando usar
+- Para notas que resumem fontes externas (artigos, livros, documentações).
+- Como base para conceitos em `Wiki/Concepts/`.
+
+## Fluxo / Roteamento
+1. Crie a referência em `Wiki/References/` com frontmatter `type: reference`.
+2. Documente a fonte original, data de acesso e URL quando aplicável.
+3. Vincule a conceitos relacionados em `Wiki/Concepts/`.
 
 ## Conexões
 - [[index.md]]

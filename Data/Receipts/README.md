@@ -10,8 +10,14 @@ project: n/a
 
 Recibos e comprovantes.
 
-## Áreas
-- (a preencher)
+## Quando usar
+- Para armazenar recibos, comprovantes e evidências de transações.
+- Como suporte para decisões financeiras ou de compra.
+
+## Fluxo / Roteamento
+1. Salve o recibo em `Data/Receipts/` com frontmatter `type: receipt`.
+2. Documente a origem e a data de cada conjunto.
+3. Vincule a notas em `Decisions/` ou `Work/` quando relevante.
 
 ## Conexões
 - [[index.md]]

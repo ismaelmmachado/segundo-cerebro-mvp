@@ -10,8 +10,14 @@ project: n/a
 
 Contexto estável pessoal.
 
-## Áreas
-- (a preencher)
+## Quando usar
+- Para informações sobre o usuário: nome, profissão, preferências e dados que mudam ao longo do tempo.
+- Como fonte de contexto para agentes de IA que operam no cofre.
+
+## Fluxo / Roteamento
+1. Crie ou atualize notas em `Personal/` quando houver mudança de dados do usuário.
+2. Use frontmatter `type: personal`.
+3. Vincule a decisões ou projetos quando relevante.
 
 ## Conexões
 - [[index.md]]

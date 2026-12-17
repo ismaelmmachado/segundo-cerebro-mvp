@@ -18,3 +18,7 @@ Pasta de conteúdo encerrado. Aqui são movidas notas, projetos, decisões e ref
 ## Regras
 - Não edite arquivos ativos diretamente aqui; mova-os de sua pasta de origem.
 - Mantenha links originais quando possível para rastrear a origem do conteúdo.
+
+## Conexões
+- [[index.md]]
+- [[Wiki/MOCs/Mapas de Conteúdo]]
