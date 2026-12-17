@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "9e6cee844e5ef225",
+        "id": "d51fc0944991a8ab",
         "type": "tabs",
         "children": [
           {
-            "id": "bda27ae83967ab66",
+            "id": "41179aec45918293",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Wiki/Entities/modelo-entidade.md",
+                "file": "AGENTS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "modelo-entidade"
+              "title": "AGENTS"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Wiki/Entities/modelo-entidade.md",
+                "file": "AGENTS.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Wiki/Entities/modelo-entidade.md",
+                "file": "AGENTS.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,8 +161,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Wiki/Entities/modelo-entidade.md",
-                "followCursor": false,
+                "file": "AGENTS.md",
+                "followCursor": true,
                 "showSearch": false,
                 "searchQuery": ""
               },
@@ -170,12 +170,12 @@
               "title": "Sumário"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -188,16 +188,37 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "bda27ae83967ab66",
+  "active": "41179aec45918293",
   "lastOpenFiles": [
+    "Sem título.canvas",
+    "AGENTS.md",
+    "Decisions/spec-ticket-2-frontmatter-validator.md",
+    "Wiki/Concepts/pensamento-sistemico-framework-dart.md",
+    "Wiki/Entities/Sandeep Swadia.md",
+    "Wiki/Concepts/A 4-Step System to Process Information with Extreme Clarity.md",
+    "Wiki/Concepts/processo-caminho-claro-e-progresso.md",
+    "Wiki/Concepts/movimento-no-discipulado.md",
+    "Wiki/Concepts/modelo-nota.md",
+    "Wiki/Concepts/lideranca.md",
+    "Wiki/Concepts/catalogo-tipos-nota.md",
+    "Wiki/Concepts/clareza-no-discipulado.md",
+    "index.md",
+    "hot.md",
+    "Wiki/Concepts/evolucao-cofre.md",
+    "2026-12-17.md",
+    "Wiki/Entities/modelo-entidade.md",
+    "Drafts/README.md",
+    "home/ismael/Documentos/segundo-cerebro/Inbox",
+    "home/ismael/Documentos/segundo-cerebro",
+    "home/ismael/Documentos",
+    "home/ismael",
+    "home",
+    "Meetings/README.md",
+    "Inbox/README.md",
     "Sem título.base",
     "Sem título 1.base",
     "Personal/README.md",
-    "Wiki/Entities/modelo-entidade.md",
-    "AGENTS.md",
     "Conceito Relacionado.md",
-    "Wiki/Concepts/modelo-nota.md",
-    "index.md",
     "README.md",
     "Sem título 1",
     "Sem título"
