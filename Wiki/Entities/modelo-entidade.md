@@ -15,7 +15,7 @@ Definição clara e objetiva da entidade (pessoa, ferramenta ou empresa).
 - [[Wiki/Concepts/modelo-nota|Modelo de Nota]]
 
 ## Referências
-- [[Fonte Bruta]]
+- [[Raw/README]]
 
 ## Detalhes
 Preencha com atributos relevantes da entidade conforme o contexto do cofre.

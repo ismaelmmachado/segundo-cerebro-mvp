@@ -11,7 +11,7 @@ project: n/a
 Definição clara e objetiva.
 
 ## Conexões
-- [[Conceito Relacionado]]
+- [[Wiki/Concepts/evolucao-cofre]]
 
 ## Referências
-- [[Fonte Bruta]]
+- [[Raw/README]]

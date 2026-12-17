@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, regra]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Regra: Raw/ imutável após ingestão
 
 ## Escopo
@@ -11,3 +19,8 @@ Garantir rastreabilidade e integridade: qualquer correção ou síntese deve ser
 
 ## Exceção
 Apenas a ingestão inicial (gravação do arquivo bruto pela primeira vez) é permitida.
+
+## Conexões
+- [[Raw/README]]
+- [[AGENTS.md]]
+- [[GLOSSARY]]

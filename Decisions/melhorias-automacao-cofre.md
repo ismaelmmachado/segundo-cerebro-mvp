@@ -14,7 +14,7 @@ O cofre possui estrutura definida (AGENTS.md, GLOSSARY.md, catálogo de tipos, h
 ## Decisão
 Implementar scripts Python de validação e manutenção do cofre, rodados localmente, que **apenas leem e reportam** (não modificam notas sem confirmação). O escopo inicial inclui:
 
-1. Validador de wikilinks quebrados (`[[link]]` sem arquivo destino)
+1. Validador de wikilinks quebrados (exemplo: link sem arquivo destino correspondente)
 2. Validador de frontmatter (status, tags, type, date, project conforme catálogo)
 3. Lint do cofre (órfãos, stubs, duplicidades)
 4. Gerador/atualizador automático do `index.md`

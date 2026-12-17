@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, readme]
+type: archive
+date: 2026-12-16
+project: n/a
+---
+
 # Archive
 
 Pasta de conteúdo encerrado. Aqui são movidas notas, projetos, decisões e referências que não estão mais ativas, mas devem ser mantidas por histórico ou consulta futura.

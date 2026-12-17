@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, regra]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Regra: Divulgação Progressiva e Registro de Feedback
 
 ## Consulta prévia
@@ -18,3 +26,9 @@ Quando o usuário fizer uma reclamação, validação ou elogio sobre um assunto
 - `Raw/` é imutável: nunca editar ou sobrescrever fontes brutas.
 - Confirmação explícita do usuário é obrigatória para ações destrutivas (exclusão ou sobrescrita de dados críticos).
 - Não criar pasta paralela `Cérebro/`.
+
+## Conexões
+- [[hot.md]]
+- [[index.md]]
+- [[AGENTS.md]]
+- [[GLOSSARY]]

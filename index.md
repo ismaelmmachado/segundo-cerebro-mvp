@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, indice]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Índice Principal
 
 Bem-vindo ao centro de operações do seu Segundo Cérebro.

@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, regra]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Regra: scripts preservam zonas protegidas
 
 ## Escopo
@@ -11,3 +19,8 @@ Scripts de automação (Python) devem:
 
 ## Motivo
 Preservar a integridade do roteamento do cofre e a imutabilidade de fontes brutas. Scripts automatizados não devem contornar as regras de segurança definidas em `AGENTS.md`.
+
+## Conexões
+- [[AGENTS.md]]
+- [[index.md]]
+- [[scripts/README]]

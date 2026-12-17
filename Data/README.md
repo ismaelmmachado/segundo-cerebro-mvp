@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, readme]
+type: reference
+date: 2026-12-16
+project: n/a
+---
+
 # Data
 
 Pasta de dados estruturados e referências de apoio ao Segundo Cérebro.

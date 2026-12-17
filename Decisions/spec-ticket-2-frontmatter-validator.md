@@ -1,6 +1,6 @@
 ---
 status: active
-type: spec
+type: decision
 date: 2026-12-16
 project: n/a
 tags: [spec, ticket-2, frontmatter, validacao, python]

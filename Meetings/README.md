@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, readme]
+type: meeting
+date: 2026-12-16
+project: n/a
+---
+
 # Meetings
 
 Pasta de reuniões e transcrições capturadas no Segundo Cérebro.

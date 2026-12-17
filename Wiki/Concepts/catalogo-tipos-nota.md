@@ -33,7 +33,7 @@ Todo tipo de nota tem um destino fixo neste cofre. O destino é decidido pelo us
 
 1. O **usuário define** onde cada nota nova fica. O agente pode sugerir, mas não decide.
 2. Toda nota deve ter frontmatter com `type` correspondente ao catálogo.
-3. Toda nota deve ser conectada por pelo menos um `[[wikilink]]` para evitar páginas órfãs.
+3. Toda nota deve ser conectada por pelo menos um `[[GLOSSARY|wikilink]]` para evitar páginas órfãs.
 4. `Raw/` é imutável: nunca editar ou sobrescrever após a ingestão inicial.
 
 ## Conexões

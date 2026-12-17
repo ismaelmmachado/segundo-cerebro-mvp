@@ -11,7 +11,7 @@ project: n/a
 Sistema estruturado para captura, processamento e compilação de conhecimento.
 
 ## Descrição
-Este cofre organiza informações por rotas definidas em `AGENTS.md`, mantendo `Raw/` como fonte imutável e usando `[[wikilinks]]` para conectar notas.
+Este cofre organiza informações por rotas definidas em `AGENTS.md`, mantendo `Raw/` como fonte imutável e usando `[[GLOSSARY|wikilinks]]` para conectar notas.
 
 ## Conexões
 - [[Wiki/MOCs/Mapas de Conteúdo]]

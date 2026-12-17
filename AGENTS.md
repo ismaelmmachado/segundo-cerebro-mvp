@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, roteamento, agente]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Esquema e Roteamento do Cofre
 
 Este arquivo define as normas, rotas e fluxos de trabalho deste Segundo Cérebro.
@@ -32,7 +40,7 @@ Este arquivo define as normas, rotas e fluxos de trabalho deste Segundo Cérebro
    e) Manter fontes brutas em `Raw/` imutáveis (nunca editadas ou sobrescritas).
 
 2. **Consulta:**
-   a) Consultar o `index.md` e as páginas conectadas via `[[wikilinks]]`.
+   a) Consultar o `index.md` e as páginas conectadas via `[[GLOSSARY|wikilinks]]`.
    b) Responder com base no cofre.
    c) Quando a consulta gerar sínteses ou descobertas duradouras, registrá-las na página adequada da wiki.
 
@@ -40,7 +48,7 @@ Este arquivo define as normas, rotas e fluxos de trabalho deste Segundo Cérebro
    a) Verificar links quebrados, páginas órfãs, duplicidades, *stubs* (notas vazias), fontes não digeridas e contradições/desatualizações.
 
 ## Regras e Porquês
-- **Links (`[[wikilinks]]`):** Obrigatórios para garantir a rede de conhecimento e evitar páginas órfãs.
+- **Links (`[[GLOSSARY|wikilinks]]`):** Obrigatórios para garantir a rede de conhecimento e evitar páginas órfãs.
 - **Frontmatter:** Essencial para rastreabilidade, filtros (Dataview) e organização estruturada.
 - **Segurança:** **Nunca** exclua arquivos, sobrescreva fontes brutas ou altere dados críticos sem **confirmação explícita** do usuário. Isso garante a integridade do sistema.
 
@@ -48,7 +56,7 @@ Este arquivo define as normas, rotas e fluxos de trabalho deste Segundo Cérebro
 Em qualquer tarefa no cofre:
 1. Consultar primeiro `AGENTS.md`, depois `hot.md` e depois `index.md`.
 2. Abrir apenas as notas diretamente relevantes ao assunto da tarefa (não ler o cofre inteiro).
-3. Não duplicar informações entre notas; usar `[[wikilinks]]` para conectar.
+3. Não duplicar informações entre notas; usar `[[GLOSSARY|wikilinks]]` para conectar.
 Veja a regra modular completa em `.agents/rules/hot-feedback.md`.
 
 ## Roteamento de Novas Notas

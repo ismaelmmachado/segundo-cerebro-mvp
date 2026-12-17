@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, foco, prioridades]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Hot — Foco Ativo
 
 Última atualização: 2026-12-16

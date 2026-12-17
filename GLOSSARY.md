@@ -1,3 +1,11 @@
+---
+status: active
+tags: [controle, vocabulário]
+type: control
+date: 2026-12-16
+project: n/a
+---
+
 # Glossário do Segundo Cérebro
 
 Vocabulário compartilhado entre o usuário e os agentes de IA que operam neste cofre.
@@ -6,7 +14,7 @@ Vocabulário compartilhado entre o usuário e os agentes de IA que operam neste 
 
 - **Segundo Cérebro:** O sistema de notas deste repositório (`/home/ismael/Documentos/segundo-cerebro/`), usado para captura, processamento e compilação de conhecimento.
 - **Nota:** Qualquer arquivo `.md` dentro do cofre.
-- **Wikilink:** Link no formato `[[caminho/para/nota]]` que conecta notas entre si. Obrigatório para evitar páginas órfãs.
+- **Wikilink:** Link no formato `[[GLOSSARY|caminho/para/nota]]` que conecta notas entre si. Obrigatório para evitar páginas órfãs.
 - **Frontmatter:** Bloco YAML no topo de uma nota (entre `---`) com metadados como `status`, `tags`, `type`, `date`, `project`.
 
 ## Rotas e pastas
