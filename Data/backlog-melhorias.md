@@ -30,12 +30,10 @@ Tickets pendentes para implementação futura. Cada ticket é independente e pod
 **Arquivos:** `scripts/gerar_index.py`, `scripts/test_gerar_index.py`  
 **Critério de aceite:** Script gera conteúdo do index.md refletindo a estrutura real de pastas e notas, ignorando Raw/ e README.md, sem modificar nenhum outro arquivo.  
 
-## Ticket 5 — Roteador do `Inbox/`
-**Prioridade:** Baixa  
-**Blocking edges:** Ticket 2 (precisa do catálogo de tipos validado)  
-**Entrada:** Notas em `Inbox/`  
-**Saída:** Sugestão de destino final para cada nota (ou movimentação, se confirmado)  
-**Critério de aceite:** Não move arquivos sem confirmação explícita do usuário  
+## Ticket 5 — Roteador do `Inbox/` ✅ CONCLUÍDO
+**Status:** Implementado e commitado  
+**Arquivos:** `scripts/roteador_inbox.py`, `scripts/test_roteador_inbox.py`  
+**Critério de aceite:** Sugere destino final para cada nota no Inbox/ com base no frontmatter `type`, não move arquivos sem confirmação explícita.  
 
 ## Ticket 6 — Gerador automático do `hot.md`
 **Prioridade:** Baixa  
